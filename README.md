@@ -1,10 +1,25 @@
 # auvp-investimentos
 
-Skill para o [Claude Code](https://code.claude.com) que vira um copiloto de investimentos para **alunos da AUVP**. Ela usa as ferramentas da AUVP com a sua própria conta (Diagrama do Cerrado, AUVP Analítica, PIAR e Minhas Finanças) e aplica o método AUVP e os clássicos (Graham, Fisher, Marks, Siegel, Taleb, Dalio).
+Skill para o Claude ([app com Cowork](https://claude.com/download) ou [Claude Code](https://code.claude.com)) que vira um copiloto de investimentos para **alunos da AUVP**. Ela usa as ferramentas da AUVP com a sua própria conta (Diagrama do Cerrado, AUVP Analítica, PIAR e Minhas Finanças) e aplica o método AUVP e os clássicos (Graham, Fisher, Marks, Siegel, Taleb, Dalio).
 
 > Projeto pessoal, **sem vínculo com a AUVP**. Não é recomendação de investimento nem consultoria: a skill aplica as regras que você definiu, mostra números e trade-offs, e a decisão é sempre sua. Ela nunca executa ordens nem move dinheiro.
 
-## Instalação (peça ao Claude)
+## Instalação
+
+### No app do Claude (Cowork): o jeito mais fácil
+
+Precisa do app desktop do Claude e de um plano pago.
+
+1. Baixe o `auvp-investimentos.zip` da [última release](https://github.com/dkribeiro/auvp-investimentos/releases/latest).
+2. No app: **Customize → Skills → + → Upload a skill** e envie o .zip, sem descompactar.
+3. Instale a extensão [Claude in Chrome](https://claude.com/chrome), conecte-a ao app e deixe o Chrome logado na sua conta AUVP.
+4. Abra o **Cowork** e conecte uma pasta do seu computador (ex.: `Finanças`). Seus dados de carteira ficam lá.
+5. Opcional, para o Minhas Finanças: **Configurações → Conectores → Adicionar conector personalizado**, com a URL `https://financas-api.auvp.com.br/mcp` e, em Configurações avançadas, OAuth Client ID `financas-mcp`. É o passo a passo da página "Conectar IA" do Minhas Finanças.
+6. Peça: **"sincroniza minha carteira do Diagrama"**.
+
+Para atualizar, baixe o .zip da release nova e envie de novo.
+
+### No Claude Code: peça ao Claude
 
 Abra o Claude Code na pasta onde você quer guardar seus dados de carteira (ex.: `~/financas`) e diga:
 
@@ -29,9 +44,9 @@ Atualizar: `git -C <pasta da skill> pull`. Reinicie a sessão do Claude Code par
 
 | Item | Para quê | Obrigatório |
 |---|---|---|
-| Claude Code (plano Pro/Max/Team/Enterprise) | rodar a skill | sim |
+| App do Claude (Cowork) **ou** Claude Code, com plano pago | rodar a skill | sim |
 | Python 3 | scripts de aporte, renda fixa e calculadoras (só biblioteca padrão) | sim |
-| Google Chrome + extensão [Claude in Chrome](https://claude.com/chrome) (`/chrome` no Claude Code) | ler Diagrama, Analítica e PIAR com o seu login | para os fluxos AUVP |
+| Google Chrome + extensão [Claude in Chrome](https://claude.com/chrome) (conectada ao app, ou `/chrome` no Claude Code) | ler Diagrama, Analítica e PIAR com o seu login | para os fluxos AUVP |
 | Conta AUVP logada no Chrome | acesso aos dados | para os fluxos AUVP |
 | MCP oficial do Minhas Finanças (`auvp-financeiro`) | sobra do mês, orçamento | opcional |
 
@@ -39,7 +54,7 @@ A skill faz essa checagem sozinha na primeira vez que precisar e diz exatamente 
 
 ## Como usar
 
-Fale normalmente com o Claude Code. A skill entra quando o assunto é carteira ou dinheiro do mês:
+Fale normalmente com o Claude (no Cowork ou no Claude Code). A skill entra quando o assunto é carteira ou dinheiro do mês:
 
 | Você diz | O que acontece |
 |---|---|
@@ -53,7 +68,7 @@ Fale normalmente com o Claude Code. A skill entra quando o assunto é carteira o
 | "faz um relatório da carteira" | gera HTML/PDF com diagnóstico, riscos, plano de rebalanceamento e recomendações por ativo |
 | "a bolsa caiu 10%, faço algo?" | responde ancorado no seu processo e nos princípios dos livros |
 
-Seus dados ficam numa pasta `carteira/` no diretório onde você abre o Claude Code (`config.json` com metas e checklists, `posicoes.csv`, `perfil.md`, `preferencias.md`, `historico/`). Na primeira vez, a skill cria essa pasta sincronizando com o seu Diagrama.
+Seus dados ficam numa pasta `carteira/` dentro da pasta conectada ao Cowork (ou do diretório onde você abre o Claude Code) (`config.json` com metas e checklists, `posicoes.csv`, `perfil.md`, `preferencias.md`, `historico/`). Na primeira vez, a skill cria essa pasta sincronizando com o seu Diagrama.
 
 ## Segurança
 
@@ -79,6 +94,7 @@ scripts/
   analitica_coletor.js        leitura da Analítica via API (colado no navegador)
   diagrama_coletor.js         leitura do Diagrama e do PIAR via API (colado no navegador)
 evals/casos.md                casos de teste
+build_zip.py                  gera o .zip para o app (descrição curta, limite de 200 caracteres)
 ```
 
 Os endpoints documentados foram observados no navegador e podem mudar sem aviso. Se algo quebrar, a skill volta a ler a tela.
